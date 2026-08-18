@@ -1,0 +1,16 @@
+[project]
+name = "jsample-cli"
+version = "0.1.0"
+description = "Sample and split JSONL datasets with a fixed seed"
+authors = [{ name = "Zuzanna Svoboda" }]
+requires-python = ">=3.10"
+
+[project.scripts]
+jsample = "jsample:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["jsample"]
