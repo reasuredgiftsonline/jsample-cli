@@ -46,6 +46,14 @@ takes whatever is left over.
 requested size, kept size, and the bucket counts as JSON. Handy when you want
 to know which sample a fine-tune actually saw.
 
+## Limits
+
+- The whole file is read into memory before sampling; fine for eval sets, not
+for multi-gigabyte dumps.
+- `--n 0` means keep everything, so pair it with `--split` if you still want
+buckets.
+- Blank lines are skipped, malformed lines abort the run with the line number.
+
 ## Tests
 
 python -m unittest discover -s tests -v
