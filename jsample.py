@@ -154,7 +154,10 @@ def build_parser():
         description='Sample and split a JSONL dataset with a fixed seed.',
     )
     parser.add_argument('source', type=Path, help='input .jsonl file')
-    parser.add_argument('--n', type=int, default=0, help='records to keep, 0 keeps all')
+    parser.add_argument(
+        '--n', '--limit', dest='n', type=int, default=0,
+        help='records to keep, 0 keeps all',
+    )
     parser.add_argument('--seed', type=int, default=0, help='seed for draw and shuffle')
     parser.add_argument('--label-field', default='label', help='key for the balance report')
     parser.add_argument('--split', default='', help='name:ratio pairs, comma separated')
